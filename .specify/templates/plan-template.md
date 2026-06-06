@@ -38,9 +38,20 @@
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-[Gates determined based on constitution file]
+| #    | Principle                    | Gate Question                                                                                                                         | Status |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| I    | Behavior Over Implementation | Are domain behaviors (budget tracking, threshold evaluation, alerts) expressible from the spec alone, without reading framework code? | ☐      |
+| II   | Decoupled Architecture       | Do all requests flow through `MediatR` Commands/Queries? Are controllers free of business logic?                                      | ☐      |
+| III  | Event-Driven Messaging       | Are transaction side-effects handled exclusively via `INotificationHandler` subscriptions?                                            | ☐      |
+| IV   | Deterministic Financial Math | Are ALL monetary values typed as `decimal`? Zero occurrences of `float`/`double` in financial paths?                                  | ☐      |
+| V    | Idempotency & Safety         | Are Queries side-effect-free? Is command retry safety considered?                                                                     | ☐      |
+| VI   | Separation of Concerns       | Does Core/Domain have zero references to EF Core, logging providers, or HTTP packages?                                                | ☐      |
+| VII  | Storage Agnosticism          | Can all Application logic be tested with in-memory collections, no DB connection required?                                            | ☐      |
+| VIII | Extensibility                | Can new side-effects be added via a new `INotificationHandler` without touching existing handlers?                                    | ☐      |
+| IX   | Minimalism & YAGNI           | Are message queues, caching, and auth systems absent unless explicitly specced?                                                       | ☐      |
+| X    | Human-Actionable Insights    | Does the feature produce breach warnings, balance summaries, or actionable output — not raw data only?                                | ☐      |
 
 ## Project Structure
 
@@ -57,6 +68,7 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
+
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
   for this feature. Delete unused options and expand the chosen structure with
@@ -107,7 +119,7 @@ directories captured above]
 
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| Violation                  | Why Needed         | Simpler Alternative Rejected Because |
+| -------------------------- | ------------------ | ------------------------------------ |
+| [e.g., 4th project]        | [current need]     | [why 3 projects insufficient]        |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient]  |
