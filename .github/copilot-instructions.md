@@ -20,6 +20,19 @@ This guide outlines the mandatory development standards, architectural constrain
 - Use consistent naming conventions (e.g., `CreateExpenseCommand`, `BudgetAlertNotification`).
 - Remove unused code, eliminate technical debt, and fix all compilation warnings.
 
+<!-- SPECKIT START -->
+
+## Current Feature Plan
+
+**Branch**: `001-budget-engine-core`
+**Plan**: [specs/001-budget-engine-core/plan.md](../specs/001-budget-engine-core/plan.md)
+**Spec**: [specs/001-budget-engine-core/spec.md](../specs/001-budget-engine-core/spec.md)
+**Data Model**: [specs/001-budget-engine-core/data-model.md](../specs/001-budget-engine-core/data-model.md)
+**Contracts**: [specs/001-budget-engine-core/contracts/api.md](../specs/001-budget-engine-core/contracts/api.md)
+**Quickstart**: [specs/001-budget-engine-core/quickstart.md](../specs/001-budget-engine-core/quickstart.md)
+
+<!-- SPECKIT END -->
+
 ### 3. Critical Self-Assessment & Skeptical Validation
 
 - Actively search for financial edge cases (e.g., rounding errors, negative amounts, overflow conditions).

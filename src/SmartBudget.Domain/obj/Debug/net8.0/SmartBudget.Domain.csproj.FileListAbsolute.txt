@@ -1,0 +1,12 @@
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\bin\Debug\net8.0\SmartBudget.Domain.deps.json
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\bin\Debug\net8.0\SmartBudget.Domain.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\bin\Debug\net8.0\SmartBudget.Domain.pdb
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.AssemblyInfoInputs.cache
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.AssemblyInfo.cs
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.csproj.CoreCompileInputs.cache
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.sourcelink.json
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\refint\SmartBudget.Domain.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\SmartBudget.Domain.pdb
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Domain\obj\Debug\net8.0\ref\SmartBudget.Domain.dll

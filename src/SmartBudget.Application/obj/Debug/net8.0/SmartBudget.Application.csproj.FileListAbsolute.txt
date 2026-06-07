@@ -1,0 +1,16 @@
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\bin\Debug\net8.0\SmartBudget.Application.deps.json
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\bin\Debug\net8.0\SmartBudget.Application.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\bin\Debug\net8.0\SmartBudget.Application.pdb
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\bin\Debug\net8.0\SmartBudget.Domain.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\bin\Debug\net8.0\SmartBudget.Domain.pdb
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.csproj.AssemblyReference.cache
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.AssemblyInfoInputs.cache
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.AssemblyInfo.cs
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.csproj.CoreCompileInputs.cache
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.sourcelink.json
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBud.2AABDA0E.Up2Date
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\refint\SmartBudget.Application.dll
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\SmartBudget.Application.pdb
+C:\Users\larvatz\SMARTBUDGET\src\SmartBudget.Application\obj\Debug\net8.0\ref\SmartBudget.Application.dll

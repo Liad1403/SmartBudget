@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartBudget.API/SmartBudget.API.csproj" />
+    <Project Path="src/SmartBudget.Application/SmartBudget.Application.csproj" />
+    <Project Path="src/SmartBudget.Domain/SmartBudget.Domain.csproj" />
+    <Project Path="src/SmartBudget.Infrastructure/SmartBudget.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartBudget.Tests/SmartBudget.Tests.csproj" />
+  </Folder>
+</Solution>

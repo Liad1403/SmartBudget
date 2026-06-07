@@ -1,0 +1,116 @@
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using SmartBudget.Application.BudgetPeriods.Commands;
+using SmartBudget.Domain.Entities;
+
+namespace SmartBudget.API.Controllers;
+
+[ApiController]
+[Route("api/v1/budget-periods")]
+public sealed class BudgetPeriodsController : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public BudgetPeriodsController(IMediator mediator) => _mediator = mediator;
+
+    // POST /api/v1/budget-periods
+    [HttpPost]
+    public async Task<IActionResult> CreateBudgetPeriod([FromBody] CreateBudgetPeriodRequest request)
+    {
+        var categories = request.Categories
+            .Select(c => new CreateBudgetPeriodCategoryDto(c.Name, c.MonthlyAllowance))
+            .ToList();
+
+        var command = new CreateBudgetPeriodCommand(
+            request.Name,
+            request.StartDate,
+            request.EndDate,
+            request.DuplicateDetectionWindowMinutes,
+            categories);
+
+        var result = await _mediator.Send(command);
+
+        if (!result.Success)
+        {
+            return result.Error switch
+            {
+                "Budget Period already exists for this name." => Conflict(new { error = result.Error }),
+                _ => BadRequest(new { error = result.Error })
+            };
+        }
+
+        return CreatedAtAction(nameof(CreateBudgetPeriod), MapPeriodToResponse(result.Period!));
+    }
+
+    // POST /api/v1/budget-periods/{periodId}/categories
+    [HttpPost("{periodId:guid}/categories")]
+    public async Task<IActionResult> AddCategory(Guid periodId, [FromBody] AddCategoryRequest request)
+    {
+        var command = new AddCategoryBudgetCommand(periodId, request.Name, request.MonthlyAllowance);
+        var result = await _mediator.Send(command);
+
+        if (!result.Success)
+        {
+            return result.StatusCode switch
+            {
+                404 => NotFound(new { error = result.Error }),
+                409 => Conflict(new { error = result.Error }),
+                422 => UnprocessableEntity(new { error = result.Error }),
+                _ => BadRequest(new { error = result.Error })
+            };
+        }
+
+        return StatusCode(201, MapCategoryToResponse(result.Category!));
+    }
+
+    private static BudgetPeriodResponse MapPeriodToResponse(BudgetPeriod period) =>
+        new(
+            period.Id,
+            period.Name,
+            period.StartDate,
+            period.EndDate,
+            period.Status.ToString(),
+            period.DuplicateDetectionWindowMinutes,
+            period.Categories.Select(MapCategoryToResponse).ToList());
+
+    private static CategoryBudgetResponse MapCategoryToResponse(Domain.Entities.CategoryBudget cat) =>
+        new(
+            cat.Id,
+            cat.Name,
+            cat.MonthlyAllowance.ToString("F2"),
+            cat.AccumulatedSpending.ToString("F2"),
+            cat.RemainingBalance.ToString("F2"),
+            cat.PercentageUsed.ToString("F1"),
+            cat.Status.ToString());
+}
+
+// Request DTOs
+public sealed record CreateBudgetPeriodRequest(
+    string Name,
+    DateOnly StartDate,
+    DateOnly EndDate,
+    int DuplicateDetectionWindowMinutes,
+    List<CategoryRequestDto> Categories);
+
+public sealed record CategoryRequestDto(string Name, decimal MonthlyAllowance);
+
+public sealed record AddCategoryRequest(string Name, decimal MonthlyAllowance);
+
+// Response DTOs
+public sealed record BudgetPeriodResponse(
+    Guid Id,
+    string Name,
+    DateOnly StartDate,
+    DateOnly EndDate,
+    string Status,
+    int DuplicateDetectionWindowMinutes,
+    List<CategoryBudgetResponse> Categories);
+
+public sealed record CategoryBudgetResponse(
+    Guid Id,
+    string Name,
+    string MonthlyAllowance,
+    string AccumulatedSpending,
+    string RemainingBalance,
+    string PercentageUsed,
+    string Status);
