@@ -61,11 +61,11 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: Create a period with 3 categories → query it back → verify each shows $0.00 spending, full allowance, OnTrack status.
 
-- [ ] T020 [US0] Create `CreateBudgetPeriodCommand` record and `CreateBudgetPeriodCommandHandler` in `src/SmartBudget.Application/BudgetPeriods/Commands/CreateBudgetPeriodCommand.cs`; handler validates unique name (FR-019), non-negative allowances (FR-021), unique category names within period (FR-018); persists `BudgetPeriod` with all `CategoryBudget` entries initialised at $0.00 / OnTrack (FR-022)
-- [ ] T021 [US0] Create `AddCategoryBudgetCommand` record and `AddCategoryBudgetCommandHandler` in `src/SmartBudget.Application/BudgetPeriods/Commands/AddCategoryBudgetCommand.cs`; validates period is Active, name is unique within period, allowance ≥ 0 (FR-020, FR-021)
-- [ ] T022 [P] [US0] Create `POST /api/v1/budget-periods` endpoint in `src/SmartBudget.API/Controllers/BudgetPeriodsController.cs`; thin controller dispatches `CreateBudgetPeriodCommand` via `IMediator`; maps 201/409/400 responses per `contracts/api.md`
-- [ ] T023 [P] [US0] Create `POST /api/v1/budget-periods/{periodId}/categories` endpoint in `src/SmartBudget.API/Controllers/BudgetPeriodsController.cs`; dispatches `AddCategoryBudgetCommand`; maps 201/404/409/400/422 responses
-- [ ] T024 [US0] Write unit tests in `tests/SmartBudget.Tests/BudgetPeriods/CreateBudgetPeriodTests.cs`: verify period created with $0.00 spending; duplicate name rejected; negative allowance rejected; duplicate category name rejected (covers FR-019–FR-022, spec US0 scenarios 1–4)
+- [x] T020 [US0] Create `CreateBudgetPeriodCommand` record and `CreateBudgetPeriodCommandHandler` in `src/SmartBudget.Application/BudgetPeriods/Commands/CreateBudgetPeriodCommand.cs`; handler validates unique name (FR-019), non-negative allowances (FR-021), unique category names within period (FR-018); persists `BudgetPeriod` with all `CategoryBudget` entries initialised at $0.00 / OnTrack (FR-022)
+- [x] T021 [US0] Create `AddCategoryBudgetCommand` record and `AddCategoryBudgetCommandHandler` in `src/SmartBudget.Application/BudgetPeriods/Commands/AddCategoryBudgetCommand.cs`; validates period is Active, name is unique within period, allowance ≥ 0 (FR-020, FR-021)
+- [x] T022 [P] [US0] Create `POST /api/v1/budget-periods` endpoint in `src/SmartBudget.API/Controllers/BudgetPeriodsController.cs`; thin controller dispatches `CreateBudgetPeriodCommand` via `IMediator`; maps 201/409/400 responses per `contracts/api.md`
+- [x] T023 [P] [US0] Create `POST /api/v1/budget-periods/{periodId}/categories` endpoint in `src/SmartBudget.API/Controllers/BudgetPeriodsController.cs`; dispatches `AddCategoryBudgetCommand`; maps 201/404/409/400/422 responses
+- [x] T024 [US0] Write unit tests in `tests/SmartBudget.Tests/BudgetPeriods/CreateBudgetPeriodTests.cs`: verify period created with $0.00 spending; duplicate name rejected; negative allowance rejected; duplicate category name rejected (covers FR-019–FR-022, spec US0 scenarios 1–4)
 
 ---
 
