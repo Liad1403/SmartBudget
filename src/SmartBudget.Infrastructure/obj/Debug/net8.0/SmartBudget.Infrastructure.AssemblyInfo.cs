@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartBudget.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cd6c7957f5a92bc2578abf7734a802c2e226c78d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+51702a7855c3c50d766586cb641c7074c9445345")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartBudget.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartBudget.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

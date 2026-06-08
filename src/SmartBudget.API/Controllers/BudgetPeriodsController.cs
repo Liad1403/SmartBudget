@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using SmartBudget.Application.BudgetPeriods.Commands;
+using SmartBudget.Application.BudgetPeriods.Queries;
 using SmartBudget.Domain.Entities;
 
 namespace SmartBudget.API.Controllers;
@@ -63,6 +64,31 @@ public sealed class BudgetPeriodsController : ControllerBase
         return StatusCode(201, MapCategoryToResponse(result.Category!));
     }
 
+    // GET /api/v1/budget-periods/{periodId}/summary
+    [HttpGet("{periodId:guid}/summary")]
+    public async Task<IActionResult> GetSummary(Guid periodId)
+    {
+        var result = await _mediator.Send(new GetBudgetSummaryQuery(periodId));
+
+        if (!result.Success)
+            return NotFound(new { error = result.Error });
+
+        var period = result.Period!;
+        var categories = result.Categories!;
+
+        return Ok(new BudgetSummaryResponse(
+            period.Id,
+            period.Name,
+            period.Status.ToString(),
+            categories.Select(c => new BudgetSummaryCategory(
+                c.Name,
+                c.MonthlyAllowance.ToString("F2"),
+                c.AccumulatedSpending.ToString("F2"),
+                c.RemainingBalance.ToString("F2"),
+                c.PercentageUsed.ToString("F1"),
+                c.Status.ToString())).ToList()));
+    }
+
     private static BudgetPeriodResponse MapPeriodToResponse(BudgetPeriod period) =>
         new(
             period.Id,
@@ -112,5 +138,19 @@ public sealed record CategoryBudgetResponse(
     string MonthlyAllowance,
     string AccumulatedSpending,
     string RemainingBalance,
+    string PercentageUsed,
+    string Status);
+
+public sealed record BudgetSummaryResponse(
+    Guid PeriodId,
+    string PeriodName,
+    string PeriodStatus,
+    List<BudgetSummaryCategory> Categories);
+
+public sealed record BudgetSummaryCategory(
+    string Name,
+    string Allowance,
+    string Spent,
+    string Remaining,
     string PercentageUsed,
     string Status);

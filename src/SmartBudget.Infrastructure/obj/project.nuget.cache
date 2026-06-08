@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "eYCO+97ua08=",
+  "dgSpecHash": "2cRLRC0mIX0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj",
+  "projectFilePath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\larvatz\\.nuget\\packages\\mediatr\\12.5.0\\mediatr.12.5.0.nupkg.sha512",
     "C:\\Users\\larvatz\\.nuget\\packages\\mediatr.contracts\\2.0.1\\mediatr.contracts.2.0.1.nupkg.sha512",

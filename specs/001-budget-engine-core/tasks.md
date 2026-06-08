@@ -75,10 +75,10 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: Submit one expense → verify accumulated spending and remaining balance are updated with exact decimal precision. No alerts required.
 
-- [ ] T025 [US1] Create `RecordExpenseCommand` record and `RecordExpenseCommandHandler` in `src/SmartBudget.Application/Transactions/Commands/RecordExpenseCommand.cs`; validates all required fields present (FR-007), amount > 0 (FR-008), amount not negative without reversal ref (FR-009), timestamp within 7-day forward tolerance (FR-016), category exists in period; on success increments `CategoryBudget.AccumulatedSpending` and persists `ExpenseTransaction` with status `Accepted` (FR-001, FR-006); on rejection creates `UnresolvedLedgerEntry` with appropriate reason (FR-007–FR-009, FR-016)
-- [ ] T026 [US1] Create `ExpenseRecordedNotification` in `src/SmartBudget.Application/Transactions/Notifications/ExpenseRecordedNotification.cs`; publish from `RecordExpenseCommandHandler` after successful ledger update
-- [ ] T027 [P] [US1] Create `POST /api/v1/budget-periods/{periodId}/transactions` endpoint in `src/SmartBudget.API/Controllers/TransactionsController.cs`; dispatches `RecordExpenseCommand`; returns `RecordExpenseResponse` per `contracts/api.md`
-- [ ] T028 [US1] Write unit tests in `tests/SmartBudget.Tests/Transactions/RecordExpenseTests.cs`: verify ledger updated with exact decimal values; zero-amount rejected; null amount rejected; missing category rejected (covers FR-001, FR-007, FR-008, spec US1 scenarios 1–3)
+- [x] T025 [US1] Create `RecordExpenseCommand` record and `RecordExpenseCommandHandler` in `src/SmartBudget.Application/Transactions/Commands/RecordExpenseCommand.cs`; validates all required fields present (FR-007), amount > 0 (FR-008), amount not negative without reversal ref (FR-009), timestamp within 7-day forward tolerance (FR-016), category exists in period; on success increments `CategoryBudget.AccumulatedSpending` and persists `ExpenseTransaction` with status `Accepted` (FR-001, FR-006); on rejection creates `UnresolvedLedgerEntry` with appropriate reason (FR-007–FR-009, FR-016)
+- [x] T026 [US1] Create `ExpenseRecordedNotification` in `src/SmartBudget.Application/Transactions/Notifications/ExpenseRecordedNotification.cs`; publish from `RecordExpenseCommandHandler` after successful ledger update
+- [x] T027 [P] [US1] Create `POST /api/v1/budget-periods/{periodId}/transactions` endpoint in `src/SmartBudget.API/Controllers/TransactionsController.cs`; dispatches `RecordExpenseCommand`; returns `RecordExpenseResponse` per `contracts/api.md`
+- [x] T028 [US1] Write unit tests in `tests/SmartBudget.Tests/Transactions/RecordExpenseTests.cs`: verify ledger updated with exact decimal values; zero-amount rejected; null amount rejected; missing category rejected (covers FR-001, FR-007, FR-008, spec US1 scenarios 1–3)
 
 ---
 
@@ -88,10 +88,10 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: Set allowance, add expenses past Warning/Critical/Exhausted → verify one alert per level, no duplicates, multi-threshold skip emits two alerts in one cycle.
 
-- [ ] T029 [US2] Create `ThresholdEvaluationHandler` implementing `INotificationHandler<ExpenseRecordedNotification>` in `src/SmartBudget.Application/Handlers/ThresholdEvaluationHandler.cs`; computes `PercentageUsed` using `decimal`; determines which new severity levels have been crossed (comparing against `CategoryBudget.AlertsPublished`); for each newly crossed level in ascending order (Warning → Critical → Exhausted) publishes `BudgetThresholdBreachedNotification` (FR-004, FR-005)
-- [ ] T030 [US2] Create `BudgetThresholdBreachedNotification` record in `src/SmartBudget.Application/Transactions/Notifications/BudgetThresholdBreachedNotification.cs` carrying `CategoryBudgetId`, `Severity`, `TotalSpent`, `Allowance`, `PercentageUsed`, `Remaining`, `OverspendAmount?`
-- [ ] T031 [US2] Create `AlertPublishingHandler` implementing `INotificationHandler<BudgetThresholdBreachedNotification>` in `src/SmartBudget.Application/Handlers/AlertPublishingHandler.cs`; persists `ThresholdAlert` record; updates `CategoryBudget.AlertsPublished` and `CategoryBudget.Status` (FR-004, FR-005)
-- [ ] T032 [US2] Write unit tests in `tests/SmartBudget.Tests/ThresholdAlerts/ThresholdEvaluationTests.cs`: Warning at 80%, Critical at 90%, Exhausted at 100%+; no duplicate alert at same level; multi-threshold skip from 85% to 105% emits Critical then Exhausted; zero-allowance category triggers Exhausted on first expense (covers FR-004, FR-005, spec US2 scenarios 1–6, edge case)
+- [x] T029 [US2] Create `ThresholdEvaluationHandler` implementing `INotificationHandler<ExpenseRecordedNotification>` in `src/SmartBudget.Application/Handlers/ThresholdEvaluationHandler.cs`; computes `PercentageUsed` using `decimal`; determines which new severity levels have been crossed (comparing against `CategoryBudget.AlertsPublished`); for each newly crossed level in ascending order (Warning → Critical → Exhausted) publishes `BudgetThresholdBreachedNotification` (FR-004, FR-005)
+- [x] T030 [US2] Create `BudgetThresholdBreachedNotification` record in `src/SmartBudget.Application/Transactions/Notifications/BudgetThresholdBreachedNotification.cs` carrying `CategoryBudgetId`, `Severity`, `TotalSpent`, `Allowance`, `PercentageUsed`, `Remaining`, `OverspendAmount?`
+- [x] T031 [US2] Create `AlertPublishingHandler` implementing `INotificationHandler<BudgetThresholdBreachedNotification>` in `src/SmartBudget.Application/Handlers/AlertPublishingHandler.cs`; persists `ThresholdAlert` record; updates `CategoryBudget.AlertsPublished` and `CategoryBudget.Status` (FR-004, FR-005)
+- [x] T032 [US2] Write unit tests in `tests/SmartBudget.Tests/ThresholdAlerts/ThresholdEvaluationTests.cs`: Warning at 80%, Critical at 90%, Exhausted at 100%+; no duplicate alert at same level; multi-threshold skip from 85% to 105% emits Critical then Exhausted; zero-allowance category triggers Exhausted on first expense (covers FR-004, FR-005, spec US2 scenarios 1–6, edge case)
 
 ---
 
@@ -101,11 +101,11 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: Submit 5 malformed event types → verify 0 balance changes, 5 log entries each with correct reason string. Annotate one → verify status changes to Resolved, original data unchanged.
 
-- [ ] T033 [US3] Ensure `RecordExpenseCommandHandler` (T025) routes all rejection cases to `IUnresolvedLedgerRepository` with correct reason strings matching spec FR-007–FR-009, FR-016. Verify batch isolation: a mix of valid and invalid in one test run produces the exact correct count of accepted and rejected entries.
-- [ ] T034 [US3] Create `AnnotateLedgerEntryCommand` and handler in `src/SmartBudget.Application/UnresolvedLog/Commands/AnnotateLedgerEntryCommand.cs`; validates entry exists, note is non-empty; appends `LedgerAnnotation` to entry; if `MarkResolved == true` sets `Status = Resolved`; original `RejectionReason` and `OriginalEventData` remain unchanged (FR-023)
-- [ ] T035 [US3] Create `GetUnresolvedLogQuery` and handler in `src/SmartBudget.Application/UnresolvedLog/Queries/GetUnresolvedLogQuery.cs`; supports `filter` parameter (`all` or `unresolved`); returns entries with all annotations; read-only, no side effects (FR-017)
-- [ ] T036 [P] [US3] Create `GET /api/v1/budget-periods/{periodId}/unresolved-log` and `POST /api/v1/unresolved-log/{entryId}/annotate` endpoints in `src/SmartBudget.API/Controllers/UnresolvedLogController.cs`; dispatch respective Query/Command; map responses per `contracts/api.md`
-- [ ] T037 [US3] Write unit tests in `tests/SmartBudget.Tests/UnresolvedLog/UnresolvedLedgerTests.cs`: all 5 rejection types route correctly; batch of 7 valid + 3 malformed produces correct counts; annotation appended; resolved entry excluded from `unresolved` filter; original data immutable (covers FR-007–FR-009, FR-016, FR-017, FR-023, spec US3 scenarios 1–7)
+- [x] T033 [US3] Ensure `RecordExpenseCommandHandler` (T025) routes all rejection cases to `IUnresolvedLedgerRepository` with correct reason strings matching spec FR-007–FR-009, FR-016. Verify batch isolation: a mix of valid and invalid in one test run produces the exact correct count of accepted and rejected entries.
+- [x] T034 [US3] Create `AnnotateLedgerEntryCommand` and handler in `src/SmartBudget.Application/UnresolvedLog/Commands/AnnotateLedgerEntryCommand.cs`; validates entry exists, note is non-empty; appends `LedgerAnnotation` to entry; if `MarkResolved == true` sets `Status = Resolved`; original `RejectionReason` and `OriginalEventData` remain unchanged (FR-023)
+- [x] T035 [US3] Create `GetUnresolvedLogQuery` and handler in `src/SmartBudget.Application/UnresolvedLog/Queries/GetUnresolvedLogQuery.cs`; supports `filter` parameter (`all` or `unresolved`); returns entries with all annotations; read-only, no side effects (FR-017)
+- [x] T036 [P] [US3] Create `GET /api/v1/budget-periods/{periodId}/unresolved-log` and `POST /api/v1/unresolved-log/{entryId}/annotate` endpoints in `src/SmartBudget.API/Controllers/UnresolvedLogController.cs`; dispatch respective Query/Command; map responses per `contracts/api.md`
+- [x] T037 [US3] Write unit tests in `tests/SmartBudget.Tests/UnresolvedLog/UnresolvedLedgerTests.cs`: all 5 rejection types route correctly; batch of 7 valid + 3 malformed produces correct counts; annotation appended; resolved entry excluded from `unresolved` filter; original data immutable (covers FR-007–FR-009, FR-016, FR-017, FR-023, spec US3 scenarios 1–7)
 
 ---
 
@@ -115,12 +115,12 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: 3 identical transactions in 45s → 1 accepted, 2 flagged, safety report published. Same pair with 3-minute gap → both accepted. Confirm a flagged duplicate → ledger updated, threshold alerts published.
 
-- [ ] T038 [US4] Extend `RecordExpenseCommandHandler` (T025) with duplicate detection logic: after all validation passes, query recent accepted transactions for same `Merchant` + `Amount` within `BudgetPeriod.DuplicateDetectionWindowMinutes`; if duplicate found, save transaction with status `SuspiciousDuplicate` (do NOT update ledger), publish `SuspiciousDuplicateDetectedNotification` (FR-010, FR-011)
-- [ ] T039 [US4] Create `SuspiciousDuplicateDetectedNotification` record in `src/SmartBudget.Application/Transactions/Notifications/SuspiciousDuplicateDetectedNotification.cs` carrying `Merchant`, `OriginalAmount`, `FlaggedTransactionIds`, `DetectionWindowMinutes`
-- [ ] T040 [US4] Create `SafetyReportHandler` implementing `INotificationHandler<SuspiciousDuplicateDetectedNotification>` in `src/SmartBudget.Application/Handlers/SafetyReportHandler.cs`; computes `PotentialDuplicateCharge`; persists `SafetyStatementReport` (FR-011)
-- [ ] T041 [US4] Create `ConfirmDuplicateCommand` and handler in `src/SmartBudget.Application/Transactions/Commands/ConfirmDuplicateCommand.cs`; validates transaction exists and is `SuspiciousDuplicate`; sets `Status = ManuallyConfirmed`, `ConfirmedAt = now`; applies `Amount` to category ledger; publishes `ExpenseRecordedNotification` (triggering full threshold evaluation identically to a fresh expense) (FR-012)
-- [ ] T042 [P] [US4] Create `POST /api/v1/transactions/{transactionId}/confirm` endpoint in `src/SmartBudget.API/Controllers/TransactionsController.cs`; dispatches `ConfirmDuplicateCommand`; returns `RecordExpenseResponse` with `ManuallyConfirmed` status and any threshold alerts published
-- [ ] T043 [US4] Write unit tests in `tests/SmartBudget.Tests/DuplicateDetection/DuplicateDetectionTests.cs`: 3 identical in 45s → 1 accepted + 2 flagged + safety report; 2 identical separated by 3 min → both accepted; same merchant different amounts → both accepted; confirm flagged → ledger updated + threshold alerts fire; audit history records `ConfirmedAt` (covers FR-010–FR-012, spec US4 scenarios 1–4)
+- [x] T038 [US4] Extend `RecordExpenseCommandHandler` (T025) with duplicate detection logic: after all validation passes, query recent accepted transactions for same `Merchant` + `Amount` within `BudgetPeriod.DuplicateDetectionWindowMinutes`; if duplicate found, save transaction with status `SuspiciousDuplicate` (do NOT update ledger), publish `SuspiciousDuplicateDetectedNotification` (FR-010, FR-011)
+- [x] T039 [US4] Create `SuspiciousDuplicateDetectedNotification` record in `src/SmartBudget.Application/Transactions/Notifications/SuspiciousDuplicateDetectedNotification.cs` carrying `Merchant`, `OriginalAmount`, `FlaggedTransactionIds`, `DetectionWindowMinutes`
+- [x] T040 [US4] Create `SafetyReportHandler` implementing `INotificationHandler<SuspiciousDuplicateDetectedNotification>` in `src/SmartBudget.Application/Handlers/SafetyReportHandler.cs`; computes `PotentialDuplicateCharge`; persists `SafetyStatementReport` (FR-011)
+- [x] T041 [US4] Create `ConfirmDuplicateCommand` and handler in `src/SmartBudget.Application/Transactions/Commands/ConfirmDuplicateCommand.cs`; validates transaction exists and is `SuspiciousDuplicate`; sets `Status = ManuallyConfirmed`, `ConfirmedAt = now`; applies `Amount` to category ledger; publishes `ExpenseRecordedNotification` (triggering full threshold evaluation identically to a fresh expense) (FR-012)
+- [x] T042 [P] [US4] Create `POST /api/v1/transactions/{transactionId}/confirm` endpoint in `src/SmartBudget.API/Controllers/TransactionsController.cs`; dispatches `ConfirmDuplicateCommand`; returns `RecordExpenseResponse` with `ManuallyConfirmed` status and any threshold alerts published
+- [x] T043 [US4] Write unit tests in `tests/SmartBudget.Tests/DuplicateDetection/DuplicateDetectionTests.cs`: 3 identical in 45s → 1 accepted + 2 flagged + safety report; 2 identical separated by 3 min → both accepted; same merchant different amounts → both accepted; confirm flagged → ledger updated + threshold alerts fire; audit history records `ConfirmedAt` (covers FR-010–FR-012, spec US4 scenarios 1–4)
 
 ---
 
@@ -130,9 +130,9 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: Record expenses, query summary twice, verify identical results, verify no balance changed after queries.
 
-- [ ] T044 [US5] Create `GetBudgetSummaryQuery` and `GetBudgetSummaryQueryHandler` in `src/SmartBudget.Application/BudgetPeriods/Queries/GetBudgetSummaryQuery.cs`; reads from repositories only; computes per-category fields using `decimal`; returns `BudgetSummaryResponse` DTO; strictly read-only — no writes permitted in handler (FR-013, FR-014)
-- [ ] T045 [P] [US5] Create `GET /api/v1/budget-periods/{periodId}/summary` endpoint in `src/SmartBudget.API/Controllers/BudgetPeriodsController.cs`; dispatches `GetBudgetSummaryQuery`; returns response per `contracts/api.md`
-- [ ] T046 [US5] Write unit tests in `tests/SmartBudget.Tests/BudgetPeriods/BudgetSummaryTests.cs`: correct values returned for mixed-status categories; empty period shows all $0.00 / OnTrack; category exactly at 100% shows Exhausted and $0.00 remaining; query twice → identical results; no ledger mutation (covers FR-013, FR-014, spec US5 scenarios 1–3)
+- [x] T044 [US5] Create `GetBudgetSummaryQuery` and `GetBudgetSummaryQueryHandler` in `src/SmartBudget.Application/BudgetPeriods/Queries/GetBudgetSummaryQuery.cs`; reads from repositories only; computes per-category fields using `decimal`; returns `BudgetSummaryResponse` DTO; strictly read-only — no writes permitted in handler (FR-013, FR-014)
+- [x] T045 [P] [US5] Create `GET /api/v1/budget-periods/{periodId}/summary` endpoint in `src/SmartBudget.API/Controllers/BudgetPeriodsController.cs`; dispatches `GetBudgetSummaryQuery`; returns response per `contracts/api.md`
+- [x] T046 [US5] Write unit tests in `tests/SmartBudget.Tests/BudgetPeriods/BudgetSummaryTests.cs`: correct values returned for mixed-status categories; empty period shows all $0.00 / OnTrack; category exactly at 100% shows Exhausted and $0.00 remaining; query twice → identical results; no ledger mutation (covers FR-013, FR-014, spec US5 scenarios 1–3)
 
 ---
 
@@ -142,10 +142,10 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Independent test criteria**: Process expenses across multiple categories → request statement → verify totals, breach events, and correct insight strings match templates exactly.
 
-- [ ] T047 [US6] Create insight template evaluation logic as a private or internal static class `InsightTemplateEvaluator` in `src/SmartBudget.Application/Statements/`; implements INS-001–INS-005 trigger conditions; populates placeholder tokens `{Category}`, `{Allowance}`, `{Overspend}`, `{PercentageUsed}`, `{Remaining}` from `decimal` category data; returns at most one string per template per category (FR-015)
-- [ ] T048 [US6] Create `GetMonthlyStatementQuery` and `GetMonthlyStatementQueryHandler` in `src/SmartBudget.Application/Statements/Queries/GetMonthlyStatementQuery.cs`; aggregates all accepted transactions for the period; computes `TotalSpending`; builds `CategorySummaryRow` list; collects `BreachEvent` list from `ThresholdAlert` repository; identifies `OverBudgetCategories`; invokes `InsightTemplateEvaluator`; counts unresolved log entries; sets `PeriodStatus` to `InProgress` or `Closed`; read-only (FR-015)
-- [ ] T049 [P] [US6] Create `GET /api/v1/budget-periods/{periodId}/statement` endpoint in `src/SmartBudget.API/Controllers/StatementsController.cs`; dispatches `GetMonthlyStatementQuery`; maps response per `contracts/api.md`
-- [ ] T050 [US6] Write unit tests in `tests/SmartBudget.Tests/Statements/MonthlyStatementTests.cs`: INS-001 fires for over-budget category with exact string; INS-003 fires for Critical category; INS-005 fires for zero-transaction period; two categories in different states produce two distinct insights; no template fires twice for same category; breach events list populated correctly; unresolved count accurate (covers FR-015, spec US6 scenarios 1–5)
+- [x] T047 [US6] Create insight template evaluation logic as a private or internal static class `InsightTemplateEvaluator` in `src/SmartBudget.Application/Statements/`; implements INS-001–INS-005 trigger conditions; populates placeholder tokens `{Category}`, `{Allowance}`, `{Overspend}`, `{PercentageUsed}`, `{Remaining}` from `decimal` category data; returns at most one string per template per category (FR-015)
+- [x] T048 [US6] Create `GetMonthlyStatementQuery` and `GetMonthlyStatementQueryHandler` in `src/SmartBudget.Application/Statements/Queries/GetMonthlyStatementQuery.cs`; aggregates all accepted transactions for the period; computes `TotalSpending`; builds `CategorySummaryRow` list; collects `BreachEvent` list from `ThresholdAlert` repository; identifies `OverBudgetCategories`; invokes `InsightTemplateEvaluator`; counts unresolved log entries; sets `PeriodStatus` to `InProgress` or `Closed`; read-only (FR-015)
+- [x] T049 [P] [US6] Create `GET /api/v1/budget-periods/{periodId}/statement` endpoint in `src/SmartBudget.API/Controllers/StatementsController.cs`; dispatches `GetMonthlyStatementQuery`; maps response per `contracts/api.md`
+- [x] T050 [US6] Write unit tests in `tests/SmartBudget.Tests/Statements/MonthlyStatementTests.cs`: INS-001 fires for over-budget category with exact string; INS-003 fires for Critical category; INS-005 fires for zero-transaction period; two categories in different states produce two distinct insights; no template fires twice for same category; breach events list populated correctly; unresolved count accurate (covers FR-015, spec US6 scenarios 1–5)
 
 ---
 
@@ -153,10 +153,10 @@ description: "Task list for SmartBudget Engine Core implementation"
 
 **Purpose**: Validation hardening, build hygiene, and final acceptance verification.
 
-- [ ] T051 Add `dotnet build` gate verification: confirm 0 errors, 0 warnings across all 5 projects; eliminate any unused `using` directives or dead code
-- [ ] T052 [P] Run full `dotnet test` suite and verify all tests pass; cross-check each spec success criterion SC-001–SC-007 against at least one passing test
-- [ ] T053 [P] Verify no `float` or `double` keywords appear anywhere in `src/` via grep; confirm all monetary fields are `decimal` throughout Domain, Application, and Infrastructure
-- [ ] T054 [P] Verify no EF Core, logging provider, or HTTP client package references exist in `SmartBudget.Domain.csproj` or `SmartBudget.Application.csproj`
+- [x] T051 Add `dotnet build` gate verification: confirm 0 errors, 0 warnings across all 5 projects; eliminate any unused `using` directives or dead code
+- [x] T052 [P] Run full `dotnet test` suite and verify all tests pass; cross-check each spec success criterion SC-001–SC-007 against at least one passing test
+- [x] T053 [P] Verify no `float` or `double` keywords appear anywhere in `src/` via grep; confirm all monetary fields are `decimal` throughout Domain, Application, and Infrastructure
+- [x] T054 [P] Verify no EF Core, logging provider, or HTTP client package references exist in `SmartBudget.Domain.csproj` or `SmartBudget.Application.csproj`
 - [ ] T055 Validate quickstart scenarios from `quickstart.md` end-to-end against the running API using `dotnet run` — confirm Scenario 1 (full lifecycle), Scenario 2 (malformed rejection), Scenario 3 (duplicate detection), and Scenario 4 (multi-threshold skip) all produce the expected responses
 
 ---

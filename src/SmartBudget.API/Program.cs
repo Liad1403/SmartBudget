@@ -1,7 +1,6 @@
 using SmartBudget.Application.BudgetPeriods.Commands;
 using SmartBudget.Domain.Interfaces;
 using SmartBudget.Infrastructure.Repositories;
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -16,6 +15,7 @@ builder.Services.AddSingleton<ICategoryBudgetRepository, InMemoryCategoryBudgetR
 builder.Services.AddSingleton<IExpenseTransactionRepository, InMemoryExpenseTransactionRepository>();
 builder.Services.AddSingleton<IUnresolvedLedgerRepository, InMemoryUnresolvedLedgerRepository>();
 builder.Services.AddSingleton<IThresholdAlertRepository, InMemoryThresholdAlertRepository>();
+builder.Services.AddSingleton<ISafetyStatementRepository, InMemorySafetyStatementRepository>();
 
 var app = builder.Build();
 
