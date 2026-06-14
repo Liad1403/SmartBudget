@@ -14,6 +14,14 @@ public sealed class BudgetPeriodsController : ControllerBase
 
     public BudgetPeriodsController(IMediator mediator) => _mediator = mediator;
 
+    // GET /api/v1/budget-periods
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var periods = await _mediator.Send(new GetAllBudgetPeriodsQuery());
+        return Ok(periods.Select(MapPeriodToResponse).ToList());
+    }
+
     // POST /api/v1/budget-periods
     [HttpPost]
     public async Task<IActionResult> CreateBudgetPeriod([FromBody] CreateBudgetPeriodRequest request)

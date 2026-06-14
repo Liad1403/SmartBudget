@@ -1,6 +1,302 @@
-@SmartBudget.API_HostAddress = http://localhost:5132
+@baseUrl = http://localhost:5132/api/v1
 
-GET {{SmartBudget.API_HostAddress}}/weatherforecast/
+# ============================================================
+# HOW TO USE
+# 1. dotnet run --project src/SmartBudget.API
+# 2. Run requests top-to-bottom in order.
+# 3. After each step that returns an id, copy it into the
+#    variable below (periodId, transactionId, entryId).
+# ============================================================
+
+# ============================================================
+# CSV IMPORT — Upload transactions from a CSV body
+# ============================================================
+
+### Import Transactions from CSV
+# Replace @periodId with your period's id first.
+# CSV format: timestamp,merchant,category,amount
+# - Header row is optional (auto-skipped)
+# - Lines starting with # are ignored
+# - Category names must exactly match categories in the period
+#
+# Expected: 200 OK — summary with accepted / rejected / flagged counts
+POST {{baseUrl}}/budget-periods/{{periodId}}/import
+Content-Type: text/plain
+
+timestamp,merchant,category,amount
+2026-06-07T10:00:00Z,Walmart,Groceries,85.50
+2026-06-07T12:30:00Z,Uber,Transport,22.00
+2026-06-07T19:00:00Z,Burger King,Dining Out,18.75
+2026-06-08T09:15:00Z,Whole Foods,Groceries,120.00
+2026-06-08T20:00:00Z,Sushi Place,Dining Out,65.00
+# Bad rows to test rejection:
+2026-06-09T10:00:00Z,Amazon,Groceries,0
+2026-06-09T11:00:00Z,FutureCo,Transport,-30
+
+###
+
+# Paste IDs here as you go:
+@periodId      = 3cb1862e-853c-403b-af2e-01133e25167a
+@txDupId       = PASTE_DUPLICATE_TX_ID_HERE
+@entryId       = PASTE_ENTRY_ID_HERE
+
+# ============================================================
+# UTILITY — List all existing periods (use to recover IDs)
+# ============================================================
+
+### List All Budget Periods
+GET {{baseUrl}}/budget-periods
 Accept: application/json
+
+###
+
+# ============================================================
+# SCENARIO 1 — Full Budget Lifecycle (Happy Path)
+# ============================================================
+
+### S1-Step1: Create Budget Period
+# Expected: 201 Created — period Active, all categories $0.00 / OnTrack
+POST {{baseUrl}}/budget-periods
+Content-Type: application/json
+
+{
+  "name": "June 2026",
+  "startDate": "2026-06-01",
+  "endDate": "2026-06-30",
+  "duplicateDetectionWindowMinutes": 2,
+  "categories": [
+    { "name": "Groceries",  "monthlyAllowance": 800.00 },
+    { "name": "Dining Out", "monthlyAllowance": 500.00 },
+    { "name": "Transport",  "monthlyAllowance": 200.00 }
+  ]
+}
+
+###
+
+### S1-Step2: Record Expense — No Alert (Groceries 50.7%)
+# Expected: 200 OK — status Accepted, accumulatedSpending 405.75, alertsPublished []
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T10:15:00Z",
+  "merchant": "Whole Foods",
+  "category": "Groceries",
+  "amount": 405.75
+}
+
+###
+
+### S1-Step3: Record Expense — Triggers Critical Alert (Dining Out 96%)
+# Expected: 200 OK — alertsPublished contains Warning + Critical for "Dining Out"
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T13:00:00Z",
+  "merchant": "Burger House",
+  "category": "Dining Out",
+  "amount": 480.00
+}
+
+###
+
+### S1-Step4: Query Budget Summary (read-only — no side effects)
+# Expected: 200 OK — Groceries 50.7% OnTrack, Dining Out 96.0% Critical, Transport 0% OnTrack
+GET {{baseUrl}}/budget-periods/{{periodId}}/summary
+Accept: application/json
+
+###
+
+### S1-Step5: Generate Monthly Statement
+# Expected: 200 OK — totalSpending 885.75, INS-003 insight for Dining Out
+GET {{baseUrl}}/budget-periods/{{periodId}}/statement
+Accept: application/json
+
+###
+
+# ============================================================
+# SCENARIO 2 — Malformed Transaction Rejection
+# (uses the same periodId from Scenario 1)
+# ============================================================
+
+### S2-Step1: Submit transaction with null Amount
+# Expected: 400 Bad Request — "Missing transactional value."
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T10:20:00Z",
+  "merchant": "Amazon",
+  "category": "Groceries"
+}
+
+###
+
+### S2-Step2: Submit future-dated transaction (> 7 days ahead)
+# Expected: 400 Bad Request — "Future-dated anomaly — timestamp exceeds 7-day forward tolerance."
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-08-01T00:00:00Z",
+  "merchant": "FutureCo",
+  "category": "Transport",
+  "amount": 50.00
+}
+
+###
+
+### S2-Step3: Query Unresolved Log (filter=unresolved)
+# Expected: 200 OK — 2 entries, each with non-empty rejectionReason
+GET {{baseUrl}}/budget-periods/{{periodId}}/unresolved-log?filter=unresolved
+Accept: application/json
+
+###
+
+### S2-Step4: Annotate and Resolve an Entry
+# Copy an entryId from the response above into @entryId at the top of this file
+# Expected: 200 OK — status Resolved, annotation appended, original data unchanged
+POST {{baseUrl}}/unresolved-log/{{entryId}}/annotate
+Content-Type: application/json
+
+{
+  "note": "Confirmed with vendor — no charge applied",
+  "markResolved": true
+}
+
+###
+
+### S2-Step5: Verify Filtered Query (resolved entry excluded)
+# Expected: 1 entry (the resolved one is gone from unresolved filter)
+GET {{baseUrl}}/budget-periods/{{periodId}}/unresolved-log?filter=unresolved
+Accept: application/json
+
+###
+
+### S2-Step5b: Unfiltered query still shows both entries
+GET {{baseUrl}}/budget-periods/{{periodId}}/unresolved-log?filter=all
+Accept: application/json
+
+###
+
+# ============================================================
+# SCENARIO 3 — High-Velocity Duplicate Detection
+# ============================================================
+
+### S3-Setup: Create a new period for Scenario 3 (keeps state clean)
+# Expected: 201 Created
+POST {{baseUrl}}/budget-periods
+Content-Type: application/json
+
+{
+  "name": "Scenario 3 Period",
+  "startDate": "2026-06-01",
+  "endDate": "2026-06-30",
+  "duplicateDetectionWindowMinutes": 2,
+  "categories": [
+    { "name": "Transport", "monthlyAllowance": 200.00 }
+  ]
+}
+
+###
+
+### S3-Step1a: First transaction — should be Accepted
+# Expected: 200 OK — status Accepted, balance updated by $45.00
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T14:00:00Z",
+  "merchant": "Shell Gas Station",
+  "category": "Transport",
+  "amount": 45.00
+}
+
+###
+
+### S3-Step1b: Second identical transaction (15s later) — should be SuspiciousDuplicate
+# Expected: 200 OK — status SuspiciousDuplicate, balance UNCHANGED at $45.00
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T14:00:15Z",
+  "merchant": "Shell Gas Station",
+  "category": "Transport",
+  "amount": 45.00
+}
+
+###
+
+### S3-Step1c: Third identical transaction (45s after first) — should be SuspiciousDuplicate
+# Expected: 200 OK — status SuspiciousDuplicate, balance still $45.00
+# Copy transactionId from this response into @txDupId
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T14:00:45Z",
+  "merchant": "Shell Gas Station",
+  "category": "Transport",
+  "amount": 45.00
+}
+
+###
+
+### S3-Step2: Confirm a flagged duplicate as legitimate
+# Copy the transactionId of a SuspiciousDuplicate into @txDupId above
+# Expected: 200 OK — status ManuallyConfirmed, balance updated by $45.00, threshold alerts if crossed
+POST {{baseUrl}}/transactions/{{txDupId}}/confirm
+Content-Type: application/json
+
+###
+
+# ============================================================
+# SCENARIO 4 — Multi-Threshold Skip (Single Transaction)
+# ============================================================
+
+### S4-Setup: Create a new period with "Fuel" at $100.00 allowance
+# Expected: 201 Created
+POST {{baseUrl}}/budget-periods
+Content-Type: application/json
+
+{
+  "name": "Scenario 4 Period",
+  "startDate": "2026-06-01",
+  "endDate": "2026-06-30",
+  "duplicateDetectionWindowMinutes": 2,
+  "categories": [
+    { "name": "Fuel", "monthlyAllowance": 100.00 }
+  ]
+}
+
+###
+
+### S4-Step1: Record $82.00 — reaches 82% → Warning alert fires
+# Expected: 200 OK — alertsPublished contains Warning
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T09:00:00Z",
+  "merchant": "Shell",
+  "category": "Fuel",
+  "amount": 82.00
+}
+
+###
+
+### S4-Step2: Record $22.00 — skips from 82% to 104% in one shot → Critical + Exhausted
+# Expected: 200 OK — alertsPublished contains Critical AND Exhausted (in that order), NO duplicate Warning
+POST {{baseUrl}}/budget-periods/{{periodId}}/transactions
+Content-Type: application/json
+
+{
+  "timestamp": "2026-06-07T10:00:00Z",
+  "merchant": "Shell",
+  "category": "Fuel",
+  "amount": 22.00
+}
 
 ###

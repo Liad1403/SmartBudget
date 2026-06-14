@@ -1,7 +1,7 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\larvatz\\SmartBudget\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj": {}
+    "C:\\Users\\larvatz\\SMARTBUDGET\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj": {}
   },
   "projects": {
     "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.API\\SmartBudget.API.csproj": {
@@ -35,8 +35,8 @@
               "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Application\\SmartBudget.Application.csproj": {
                 "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Application\\SmartBudget.Application.csproj"
               },
-              "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj"
+              "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj"
               }
             }
           }
@@ -113,8 +113,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj": {
-                "projectPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj"
+              "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj": {
+                "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj"
               }
             }
           }
@@ -160,14 +160,14 @@
         }
       }
     },
-    "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj": {
+    "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj",
         "projectName": "SmartBudget.Domain",
-        "projectPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj",
+        "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj",
         "packagesPath": "C:\\Users\\larvatz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\obj\\",
+        "outputPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -225,14 +225,14 @@
         }
       }
     },
-    "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj": {
+    "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj",
         "projectName": "SmartBudget.Infrastructure",
-        "projectPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\larvatz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -256,8 +256,8 @@
               "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Application\\SmartBudget.Application.csproj": {
                 "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Application\\SmartBudget.Application.csproj"
               },
-              "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj": {
-                "projectPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj"
+              "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj": {
+                "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Domain\\SmartBudget.Domain.csproj"
               }
             }
           }
@@ -297,14 +297,14 @@
         }
       }
     },
-    "C:\\Users\\larvatz\\SmartBudget\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj": {
+    "C:\\Users\\larvatz\\SMARTBUDGET\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\larvatz\\SmartBudget\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\larvatz\\SMARTBUDGET\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj",
         "projectName": "SmartBudget.Tests",
-        "projectPath": "C:\\Users\\larvatz\\SmartBudget\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj",
+        "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\tests\\SmartBudget.Tests\\SmartBudget.Tests.csproj",
         "packagesPath": "C:\\Users\\larvatz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\larvatz\\SmartBudget\\tests\\SmartBudget.Tests\\obj\\",
+        "outputPath": "C:\\Users\\larvatz\\SMARTBUDGET\\tests\\SmartBudget.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -331,8 +331,8 @@
               "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Application\\SmartBudget.Application.csproj": {
                 "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Application\\SmartBudget.Application.csproj"
               },
-              "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\larvatz\\SmartBudget\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj"
+              "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\larvatz\\SMARTBUDGET\\src\\SmartBudget.Infrastructure\\SmartBudget.Infrastructure.csproj"
               }
             }
           }
